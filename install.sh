@@ -1,3 +1,8 @@
-#!/bin/bash
-# Create a symlink from the source file in .config to the project root.
-ln -sf /home/phi/PROJECTS/geometor/.config/GEMINI.src.md /home/phi/PROJECTS/geometor/GEMINI.md
+#!/usr/bin/env bash
+# Install / symlink org level configurations into workspace root
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Run deploy script
+"$SCRIPT_DIR/deploy.sh" "$@"
