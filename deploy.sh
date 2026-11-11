@@ -34,18 +34,26 @@ REPOS=(
     "model"
     "explorer"
     "divine"
+    "fundamentals"
     "elements"
+    "etc"
+    "pappus"
+    "wildberger"
+    "euclid"
+    "pacioli"
+    "altshiller-court"
+    "hilbert"
+    "aristotle"
+    "proclus"
+    "aquinas"
+    "hoenen"
+    "bertrand-russell"
+    "phyllotaxis"
+    "walter-russell"
+    "trees"
     "seer"
     "seer_navigator"
     "seer_sessions"
-    "euclid"
-    "pacioli"
-    "pappus"
-    "phyllotaxis"
-    "fundamentals"
-    "trees"
-    "hoenen"
-    "etc"
     ".github"
     "geometor.com"
 )
@@ -65,7 +73,13 @@ if [ "$CLONE_ALL" = "--clone-all" ] || [ "$CLONE_ALL" = "-c" ]; then
     done
 fi
 
-# 3. Synchronize UV workspace if uv is available
+# 3. Synchronize workspace .agents symlinks if clerk is available
+if command -v clerk >/dev/null 2>&1; then
+    echo "Syncing workspace .agents symlinks..."
+    clerk agents sync --scope workspaces
+fi
+
+# 4. Synchronize UV workspace if uv is available
 if command -v uv >/dev/null 2>&1; then
     echo "Syncing UV workspace environment..."
     (cd "$WORKSPACE_ROOT" && uv sync)

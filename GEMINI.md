@@ -1,19 +1,12 @@
-# GEOMETOR
+# GEOMETOR `.config`
 
-An open-source project for exploring geometry, nature, and logic.
+Organization-level configuration, engineering standards, workspace deployment scripts, and canonical geometric agent customizations for the **GEOMETOR** ecosystem.
 
-## Overview
+## Key Files & Customizations
 
-A Python library for creating symbolic models of geometric constructions, investigating patterns in nature, and exploring abstraction and reasoning. A key motivation is the exploration of the golden ratio.
-
-## Key Repos
-
--   **model**: The core library for geometric constructions.
--   **explorer**: A web-based UI for the model, using Flask and SVG.
--   **divine**: Analysis of golden sections in a model.
--   **elements**: Explorations of Euclid's Elements.
--   **seer**: An AI-driven framework for solving abstract reasoning challenges.
-
-
-
-
+- `GEMINI.src.md`: Authoritative workspace-wide guide symlinked to `/home/phi/PROJECTS/geometor/GEMINI.md` covering all 26 repositories and architectural rules.
+- `STANDARDS.md`: Python 3.13 mixin architecture, strict type-hinting, Google docstring, and `sphinx-autoapi` standards.
+- `AGENT_INSTRUCTIONS.md`: `docsrc/` navigation, `autoapi`, and `.. collection::` conventions.
+- `skills/geometor-construct/SKILL.md`: Canonical skill runbook for 100% exact SymPy geometric constructions, targeted DAG intersections, `@proposition` proofs, Rational Trigonometry invariants, and `geometor.explorer` rendering.
+- `agents/geometer.md`: Canonical `geometer` subagent persona.
+- `deploy.sh`: Workspace bootstrap and repository cloning script.
