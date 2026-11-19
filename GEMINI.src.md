@@ -20,6 +20,12 @@ Geometry is the foundational architecture of form, proportion, and deductive rea
    - **Zero Embedded `py_file` Scripts in Historical Editions**: Historical and philosophical codices (`euclid`, `proclus`, `aristotle`, `aquinas`, `pacioli`, `hoenen`, `hilbert`, `bertrand-russell`, `altshiller-court`) preserve faithful source texts, calibrated `.euclid-graphic` SVGs (`>= 95%` ink-overlap), and scholarly commentary—executable Python constructions live strictly in constructive packages (`elements`, `pappus`, `etc`, `fundamentals`, `wildberger`).
 4. **Unified Media Pipeline (`photon-platform/studio`)**:
    - All video choreography (`script.scr`), native `2560x1440` QHD rendering (`slides` and `motion` modes), Rclone archiving (`gdrive:PHOTON-MEDIA`), and YouTube publishing run through `photon-platform/studio` (`<repo>/videos/STUDIO.md`). Master `.mp4`/`.wav` files remain real git-ignored local files—never `/home/phi/MEDIA` symlinks or FUSE mounts.
+5. **Complete Canonical Book Capture (All Books, All Authors)**:
+   - Every classical or modern treatise in the archive MUST capture the **complete canonical hierarchy** (every Book, Chapter, Definition, and Proposition—never cherry-picked selections), placing **each chapter or proposition on its own standalone web page** with **concise English-first titles**, synchronized tracks (`English · Original · Summary · Notes`), zero repeated translation boilerplate, and all archival provenance/witness metadata neatly housed in `*-notes.rst` (linked via `:folio:` badges and `.. folio::` directives).
+6. **Paired Archival Bitmap Extraction & Calibrated Vectorization (All Original Drawings)**:
+   - Every original woodcut, copperplate engraving, folding table, and geometric diagram across every author's folios MUST be captured via **both**:
+     1. **Cropped, contrast-normalized archival bitmaps** (`<NNNN>.g<k>.png`) extracted directly from the 300-DPI scans and embedded via `.. picture::` (preserving original craftsmanship, captions, and click-to-zoom fidelity), AND
+     2. **Calibrated interactive `.euclid-graphic` SVG vectorizations** (`<NNNN>.g<k>.svg`, 5 canonical layers, 3-vertex midpoint paths, theme-adaptive `--geom-*` variables, and `:g:` / `:eq:` hover wiring)—paired with interactive 3D models wherever treatises construct spatial polyhedra or planetary spheres.
 
 ---
 
