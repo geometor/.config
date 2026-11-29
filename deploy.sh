@@ -19,15 +19,14 @@ ln -sf ".config/AGENT_INSTRUCTIONS.md" "$WORKSPACE_ROOT/AGENT_INSTRUCTIONS.md"
 ln -sf ".config/STANDARDS.md" "$WORKSPACE_ROOT/STANDARDS.md"
 ln -sf ".config/CONTRIBUTING.md" "$WORKSPACE_ROOT/CONTRIBUTING.md"
 ln -sf ".config/.geminiignore" "$WORKSPACE_ROOT/.geminiignore"
+if [ -d "$SCRIPT_DIR/todos" ]; then
+    rm -rf "$WORKSPACE_ROOT/todos"
+    ln -sf ".config/todos" "$WORKSPACE_ROOT/todos"
+fi
 
 # Copy/sync root UV workspace definitions
 [ -f "$SCRIPT_DIR/pyproject.toml_" ] && cp -f "$SCRIPT_DIR/pyproject.toml_" "$WORKSPACE_ROOT/pyproject.toml"
 [ -f "$SCRIPT_DIR/uv.lock" ] && cp -f "$SCRIPT_DIR/uv.lock" "$WORKSPACE_ROOT/uv.lock"
-
-if [ -d "$SCRIPT_DIR/todos" ]; then
-    mkdir -p "$WORKSPACE_ROOT/todos"
-    cp -rf "$SCRIPT_DIR/todos/"* "$WORKSPACE_ROOT/todos/"
-fi
 
 # 2. Clone missing member repositories (if requested or missing)
 REPOS=(
