@@ -13,16 +13,16 @@ echo "Workspace Root: $WORKSPACE_ROOT"
 # 1. Setup workspace root links and configuration files
 echo "Setting up workspace files..."
 
-# Symlink GEMINI.md to GEMINI.src.md
+# Symlink org-level rules, standards, and ignore config from .config/
 ln -sf ".config/GEMINI.src.md" "$WORKSPACE_ROOT/GEMINI.md"
+ln -sf ".config/AGENT_INSTRUCTIONS.md" "$WORKSPACE_ROOT/AGENT_INSTRUCTIONS.md"
+ln -sf ".config/STANDARDS.md" "$WORKSPACE_ROOT/STANDARDS.md"
+ln -sf ".config/CONTRIBUTING.md" "$WORKSPACE_ROOT/CONTRIBUTING.md"
+ln -sf ".config/.geminiignore" "$WORKSPACE_ROOT/.geminiignore"
 
-# Copy/sync root workspace definitions if not already matching
+# Copy/sync root UV workspace definitions
 [ -f "$SCRIPT_DIR/pyproject.toml_" ] && cp -f "$SCRIPT_DIR/pyproject.toml_" "$WORKSPACE_ROOT/pyproject.toml"
 [ -f "$SCRIPT_DIR/uv.lock" ] && cp -f "$SCRIPT_DIR/uv.lock" "$WORKSPACE_ROOT/uv.lock"
-[ -f "$SCRIPT_DIR/AGENT_INSTRUCTIONS.md" ] && cp -f "$SCRIPT_DIR/AGENT_INSTRUCTIONS.md" "$WORKSPACE_ROOT/AGENT_INSTRUCTIONS.md"
-[ -f "$SCRIPT_DIR/STANDARDS.md" ] && cp -f "$SCRIPT_DIR/STANDARDS.md" "$WORKSPACE_ROOT/STANDARDS.md"
-[ -f "$SCRIPT_DIR/CONTRIBUTING.md" ] && cp -f "$SCRIPT_DIR/CONTRIBUTING.md" "$WORKSPACE_ROOT/CONTRIBUTING.md"
-[ -f "$SCRIPT_DIR/.geminiignore" ] && cp -f "$SCRIPT_DIR/.geminiignore" "$WORKSPACE_ROOT/.geminiignore"
 
 if [ -d "$SCRIPT_DIR/todos" ]; then
     mkdir -p "$WORKSPACE_ROOT/todos"
