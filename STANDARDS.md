@@ -176,6 +176,20 @@ autoapi_options = [
 1.  **Unit Tests**: Tests must cover the public API methods exposed by Mixins.
 2.  **Serialization**: Ensure `save` and `load` methods are tested and compatible with any architectural changes.
 
+## SVG Rendering & MathJax Standards
+
+`geometor/explorer` is the **single source of truth** for geometric SVG rendering, styling, and browser interaction across GEOMETOR and PHOTON Platform (`publish`, `studio`, `clerk`):
+
+1.  **Canonical Python Renderer**: Use `geometor.explorer.render.render_model_svg` / `write_model_svg` (never write ad-hoc per-repo SVG string emitters).
+2.  **Dual-Mode `GeometorStage` (`geometor-stage.js`)**:
+    -   Live `Model` constructions render in Cartesian Y-up math space (`data-coord-space="math"`, explicit `-y`, Liang-Barsky infinite lines, 3-vertex midpoint `<path>` segments, 8-slot anti-crowding labels, `non-scaling-stroke`).
+    -   Calibrated archival/print `.euclid-graphic` plates retain flexible pixel-space rendering (`data-coord-space="pixel"`) while adopting shared pan/zoom, toolbar, fullscreen, ticks, and highlight states.
+3.  **Canonical Explorer 5-Layer Paint Order (bottom → top)**:
+    -   `[data-layer="graphics"]` (`#graphics`) → `[data-layer="highlights"]` (`#highlights`) → `[data-layer="elements"]` (`#elements`) → `[data-layer="points"]` (`#points`) → `[data-layer="labels"]` (`#labels`).
+4.  **Unified `--geom-*` CSS (`geometor-svg.css`)**: All themes (`dark`, `light`, `parchment`, `print`, `broadcast`) derive from `geometor-svg.css`.
+5.  **Zero Inline `<script>` in `.svg` Files**: Never embed executable JavaScript inside `.svg` assets (only optional `<script type="application/json" class="geometor-model-data">` payloads).
+6.  **MathJax v4 Click-to-Zoom Everywhere**: Standardize on MathJax v4 (`geometor-math.js` / `photon_platform.publish.global_conf.mathjax4_config`) with `zoom: 'Click'`, `zscale: '200%'`, collapsible complexity, and line-breaking. Never load KaTeX and never override `mathjax3_config` in `docsrc/conf.py`. Keep hover cards/HUDs lightweight and unpinned; click-to-zoom lives on persistent equations (sidebar tables, codex prose, inspectors).
+
 ## Repository Structure & Release Process
 
 ### Standard Structure

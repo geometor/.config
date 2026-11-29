@@ -59,7 +59,11 @@ Prefer polynomial Rational Trigonometry and projective invariants over transcend
 ## 4. Rendering (`geometor.explorer`) & Registry Caching
 
 1. **Visual & Interactive Export**:
-   - Render models through `geometor.explorer` (and repository `svg.euclid-graphic` serializers) with theme-aware CSS classes (`given`, `guide`, `bisector`, `golden`, `result`), 3-vertex midpoint `<path>` segments, `#highlights` overlays, and canonical `data-ref` attributes (`A`, `/ A B /`, `[ A B ]`, `( A B )`, `< A B C >`).
+   - Render exact `Model` constructions through Explorer's canonical Python renderer (`geometor.explorer.render.render_model_svg` / `write_model_svg`) and browser runtime (`GeometorStage` + `geometor-svg.css`), using:
+     - **Canonical Explorer 5-layer paint order (bottom → top)**: `[data-layer="graphics"]` → `[data-layer="highlights"]` → `[data-layer="elements"]` → `[data-layer="points"]` → `[data-layer="labels"]`.
+     - **Dual-mode coordinate spaces**: `data-coord-space="math"` (Y-up Cartesian `-y`, Liang-Barsky clipped lines, 3-vertex midpoint `<path>` segments, 8-slot anti-crowding labels) for live/SymPy models, and `data-coord-space="pixel"` for calibrated archival print graphics.
+     - **Zero inline `<script>` in `.svg` files** (only optional `application/json` model payloads) and unified `--geom-*` tokens (`given`, `guide`, `bisector`, `golden`, `result`) plus canonical `data-ref` attributes (`A`, `/ A B /`, `[ A B ]`, `( A B )`, `< A B C >`).
+     - **MathJax v4 click-to-zoom** (`mathjax4_config` / `geometor-math.js`) everywhere — never load KaTeX or redefine `mathjax3_config` in `docsrc/conf.py`.
 2. **`CenterSymbolicRegistry` & One-by-One Curation**:
    - Cache verified exact barycentric/trilinear/Cartesian expressions and construction metadata in `CenterSymbolicRegistry` (or the repository's JSON model cache) so downstream codex builds and video renders never recompute heavy symbolic reductions on the fly.
    - **Curate One Item at a Time**: Never batch-emit unverified placeholder scripts. For each proposition, triangle center (`X(n)`), or projective configuration:
