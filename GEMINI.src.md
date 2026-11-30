@@ -17,9 +17,10 @@ Exact symbolic geometry (`SymPy`), scholarly Digital Scriptorium editions (`GEOM
    - **Zero `.. py_file::` blocks in historical/philosophical editions**; executable Python constructions belong in constructive packages (`elements`, `pappus`, `etc`, `fundamentals`, `wildberger`).
 4. **Unified SVG & MathJax v4 (`geometor.explorer`)** *(spec: `STANDARDS.md`)*:
    - Use `geometor.explorer.render` (`render_model_svg` / `write_model_svg`), 5-layer paint order (`graphics` → `highlights` → `elements` → `points` → `labels`), `--geom-*` tokens, zero inline `<script>` inside `.svg`, and MathJax v4 click-to-zoom (never KaTeX or `mathjax3_config`).
-5. **Complete Canonical Capture & Paired Plates**:
-   - Capture every treatise's complete canonical hierarchy (standalone English-first pages per chapter/proposition; provenance in `*-notes.rst` with `:folio:` badges).
-   - Pair every archival drawing with **both** a cropped contrast-normalized bitmap (`<NNNN>.g<k>.png` via `.. picture::`) and a calibrated `.euclid-graphic` SVG (`<NNNN>.g<k>.svg`, `>= 95%` ink overlap).
+5. **Complete Canonical Capture, Folio-First Wiring & Hero Cards**:
+   - Capture every treatise's complete canonical hierarchy (standalone English-first pages per chapter/proposition; provenance in `notes.rst` with `:folio:` badges).
+   - Pair every archival drawing with **both** a cropped contrast-normalized bitmap (`<NNNN>.g<k>.png` via `.. picture::`) and a calibrated `.euclid-graphic` SVG (`<NNNN>.g<k>.svg`, `>= 95%` ink overlap), wiring `:g:`, `:eq:`, `:just:`, `.. enunciation::`, and `.. assertion::` **at the folio layer (`resources/<ed>/.../<NNNN>.rst`, vetted in `publish folio`) before deterministic `publish assemble`**.
+   - List books on repo homepages (`docsrc/index.rst`) with unified `.. card:: <book>/index` + `:layout: hero` (backed by `:kicker:`, `:card_image:`, `:media_style:`, and `:featured:` Book Root metadata).
 6. **Iron Law of Track Purity**:
    - **Original-language tracks (`-la`, `-el`, `-de`, `-fr`, `-it`)**: complete primary-source transcription — never brief paraphrases.
    - **English primary track (`-en` / `index.rst`)**: faithful direct translation in the author's own voice — **never** third-person meta-commentary (*"In Chapter I, Kepler states..."*).
@@ -47,8 +48,9 @@ Call `clerk_inspect(path)` or inspect `press/resources/shelf.yaml` for live per-
 
 - **Skills & Subagents (`.agents/`, synced via `clerk agents sync`)**:
   - `geometor-construct` / `geometer` (`geometor/.config`)
-  - `scriptorium-codex` / `scriptorium` & `folio-curator` (`photon-platform/publish`)
+  - `publish`, `scriptorium-codex` / `publish` (`photon-platform/publish`)
   - `studio` / `studio` (`photon-platform/studio`)
   - `clerk-branch`, `clerk-rollup` / `clerk` (`photon-platform/clerk`)
-- **Offline Python 3.13 Gates**: run single prefix-matchable commands (`uv run --no-sync pytest`, `ruff check src tests`, `publish build`, `clerk agents status`); use `/home/phi/PROJECTS/geometor/.venv/bin/python` for shared workspace packages.
+- **Scope & Subagent Discipline**: When working on a specific repository from `geometor/`, read `<repo>/GEMINI.md` first, treat `<repo>/` as a strict write boundary (never edit sibling repos or shared platform tools unless asked), and delegate focused tasks to fresh-context subagents (`publish`, `geometer`, `studio`, `clerk`) scoped to that repository.
+- **Offline Python 3.13 Gates**: run single prefix-matchable commands (`uv run --directory <repo> --no-sync pytest`, `ruff check --no-cache <repo>/src <repo>/tests`, `publish build --repo <repo>`, `clerk agents status`); use `/home/phi/PROJECTS/geometor/.venv/bin/python` for shared workspace packages.
 - **Releases**: follow `clerk-branch` / `clerk-rollup` (bump `__version__`, update `CHANGELOG.rst` + `docsrc/log/`, rebuild `docs/`, merge to `main`, tag `vX.Y.Z`, push).
